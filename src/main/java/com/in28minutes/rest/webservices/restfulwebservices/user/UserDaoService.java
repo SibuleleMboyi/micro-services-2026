@@ -12,8 +12,13 @@ public class UserDaoService {
 
   static {
     users.add(new User(1, "Adam", LocalDate.now().minusYears(30)));
-    users.add(new User(1, "Adam", LocalDate.now().minusYears(30)));
-    users.add(new User(1, "Adam", LocalDate.now().minusYears(30)));
+    users.add(new User(2, "Eve", LocalDate.now().minusYears(25)));
+    users.add(new User(3, "Jim", LocalDate.now().minusYears(20)));
+  }
+
+  public User getUserById(int id) {
+    return users.stream().filter((user) -> user.getId().equals(id))
+      .findFirst().orElse(null);
   }
 
   public List<User> findAll() {
