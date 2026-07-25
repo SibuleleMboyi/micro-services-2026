@@ -36,4 +36,9 @@ public class UserResource {
     URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(savedUser.getId()).toUri();
     return ResponseEntity.created(location).build();
   }
+
+  @DeleteMapping(path = "/{id}")
+  public void deleteUserById(@PathVariable int id) {
+    userDaoService.deleteUserById(id);
+  }
 }
