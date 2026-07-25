@@ -18,7 +18,11 @@ public class UserResource {
 
   @GetMapping(path = "/{id}")
   public User getUserById(@PathVariable int id) {
-    return userDaoService.getUserById(id);
+    User user = userDaoService.getUserById(id);
+    if (user == null) {
+      throw new UserNotFoundException("id: " + id);
+    }
+    return user;
   }
 
   @GetMapping()
