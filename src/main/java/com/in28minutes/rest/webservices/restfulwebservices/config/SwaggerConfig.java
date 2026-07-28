@@ -27,16 +27,28 @@ public class SwaggerConfig {
   @Bean
   public GroupedOpenApi v1Api() {
     return GroupedOpenApi.builder()
-      .group("api-v1")
+      .group("User API v1")
       .pathsToMatch("/v1/**")
+      .addOpenApiCustomiser(openApi -> openApi.info(
+        new io.swagger.v3.oas.models.info.Info()
+          .title("User API - Version 1")
+          .description("Endpoints for version 1 of the User API")
+          .version("v1")
+      ))
       .build();
   }
 
   @Bean
   public GroupedOpenApi v2Api() {
     return GroupedOpenApi.builder()
-      .group("api-v2")
+      .group("User API v2")
       .pathsToMatch("/v2/**")
+      .addOpenApiCustomiser(openApi -> openApi.info(
+        new io.swagger.v3.oas.models.info.Info()
+          .title("User API - Version 2")
+          .description("Endpoints for version 2 of the User API")
+          .version("v2")
+      ))
       .build();
   }
 }
