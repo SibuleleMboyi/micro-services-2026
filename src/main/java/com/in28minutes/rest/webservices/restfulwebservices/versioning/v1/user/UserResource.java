@@ -1,4 +1,4 @@
-package com.in28minutes.rest.webservices.restfulwebservices.user;
+package com.in28minutes.rest.webservices.restfulwebservices.versioning.v1.user;
 
 
 import org.springframework.http.ResponseEntity;
@@ -10,7 +10,7 @@ import java.net.URI;
 import java.util.List;
 
 @RestController()
-@RequestMapping("/users")
+@RequestMapping("/v1/users")
 public class UserResource {
   private final UserDaoService userDaoService;
 

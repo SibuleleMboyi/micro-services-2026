@@ -1,4 +1,4 @@
-package com.in28minutes.rest.webservices.restfulwebservices.user;
+package com.in28minutes.rest.webservices.restfulwebservices.versioning.v1.user;
 
 import org.springframework.stereotype.Component;
 

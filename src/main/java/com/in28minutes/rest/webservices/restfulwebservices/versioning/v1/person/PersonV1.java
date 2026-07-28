@@ -1,4 +1,4 @@
-package com.in28minutes.rest.webservices.restfulwebservices.versioning.v1;
+package com.in28minutes.rest.webservices.restfulwebservices.versioning.v1.person;
 
 public class PersonV1 {
   private String name;

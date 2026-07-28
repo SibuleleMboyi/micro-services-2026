@@ -1,4 +1,4 @@
-package com.in28minutes.rest.webservices.restfulwebservices.helloworld;
+package com.in28minutes.rest.webservices.restfulwebservices.versioning.v1.helloworld;
 
 public class HelloWorldBean {
 
