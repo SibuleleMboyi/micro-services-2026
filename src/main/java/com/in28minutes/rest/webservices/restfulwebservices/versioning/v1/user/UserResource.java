@@ -1,6 +1,7 @@
 package com.in28minutes.rest.webservices.restfulwebservices.versioning.v1.user;
 
 
+import org.springframework.hateoas.EntityModel;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -8,6 +9,9 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import javax.validation.Valid;
 import java.net.URI;
 import java.util.List;
+
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
+import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
 @RestController()
 @RequestMapping("/v1/users")
@@ -19,12 +23,17 @@ public class UserResource {
   }
 
   @GetMapping(path = "/{id}")
-  public User getUserById(@PathVariable int id) {
+  public EntityModel<User> getUserById(@PathVariable int id) {
     User user = userDaoService.getUserById(id);
     if (user == null) {
       throw new UserNotFoundException("id: " + id);
     }
-    return user;
+    EntityModel<User> entityModel = EntityModel.of(user);
+    entityModel.add(linkTo(methodOn(this.getClass()).retrieveAllUsers()).withRel("all-users"));
+    entityModel.add(linkTo(methodOn(this.getClass()).getUserById(id)).withSelfRel());
+    entityModel.add(linkTo(methodOn(this.getClass()).createUser(user)).withRel("create-user"));
+    entityModel.add(linkTo(methodOn(this.getClass()).getUserById(id)).withRel("delete-user"));
+    return entityModel;
   }
 
   @GetMapping()
