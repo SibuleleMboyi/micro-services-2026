@@ -1,13 +1,16 @@
 package com.in28minutes.rest.webservices.restfulwebservices.versioning.v1.filtering;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonView;
 
-@JsonIgnoreProperties("value2")
 public class SomeBean {
-  @JsonIgnore
+
+  @JsonView(View.View1.class)
   private String value1;
+
+  @JsonView(View.View2.class)
   private String value2;
+  
+  @JsonView({View.View1.class, View.View2.class})
   private String value3;
 
   public SomeBean(String value1, String value2, String value3) {
