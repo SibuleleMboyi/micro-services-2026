@@ -1,14 +1,17 @@
 package com.in28minutes.rest.webservices.restfulwebservices.versioning.v1.user;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
+import javax.persistence.OneToMany;
 import javax.validation.constraints.Past;
 import javax.validation.constraints.Size;
 import java.time.LocalDate;
+import java.util.List;
 
 @Entity(name = "user_details")
 public class User {
@@ -21,6 +24,10 @@ public class User {
   @Past(message = "Birthdate should always be in the past")
   @JsonProperty("birth_date")
   private LocalDate birthDate;
+
+  @OneToMany(mappedBy = "user")
+  @JsonIgnore
+  private List<Post> posts;
 
   public User(Integer id, String name, LocalDate birthDate) {
     this.id = id;
