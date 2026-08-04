@@ -1,6 +1,7 @@
 package com.in28minutes.rest.webservices.restfulwebservices.versioning.v1.user;
 
 
+import com.in28minutes.rest.webservices.restfulwebservices.jpa.PostRepository;
 import com.in28minutes.rest.webservices.restfulwebservices.jpa.UserRepository;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.http.ResponseEntity;
@@ -19,9 +20,11 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 @RequestMapping("/v1/jpa/users")
 public class UserJpaResource {
     private final UserRepository userRepository;
+    private final PostRepository postRepository;
 
-    public UserJpaResource(UserRepository userRepository) {
+    public UserJpaResource(UserRepository userRepository, PostRepository postRepository) {
         this.userRepository = userRepository;
+        this.postRepository = postRepository;
     }
 
     @GetMapping(path = "/{id}")
@@ -66,12 +69,19 @@ public class UserJpaResource {
         return optionalUser.get().getPosts();
     }
 
-//    @PostMapping()
-//    public ResponseEntity<User> createUserPost(@Valid @RequestBody Post post) {
-//        User savedUser = userRepository.save(post);
-//        URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(savedUser.getId()).toUri();
-//        return ResponseEntity.created(location).build();
-//    }
+    @PostMapping("/{id}/post")
+    public ResponseEntity<Post> createUserPost(@PathVariable int id, @Valid @RequestBody Post post) {
+        Optional<User> optionalUser = userRepository.findById(id);
+        if (optionalUser.isEmpty()) {
+            throw new UserNotFoundException("id: " + id);
+        }
+
+        post.setUser(optionalUser.get());
+        postRepository.save(post);
+        Post savedPost = postRepository.save(post);
+        URI location = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(savedPost.getId()).toUri();
+        return ResponseEntity.created(location).build();
+    }
 //
 //    @DeleteMapping(path = "/{id}")
 //    public void deleteUserById(@PathVariable int id) {
